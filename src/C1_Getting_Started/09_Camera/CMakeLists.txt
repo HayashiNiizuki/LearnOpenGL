@@ -1,11 +1,8 @@
-set(
-    CAMERA_SOURCE 
-    ChapterCamera.cpp  
-    Camera.h
-    Shader.cpp
-    preprocessor.h
-    stb_image.h
+learn_add_lesson(camera
+    TITLE "Camera"
+    WIDTH 800
+    HEIGHT 800
+    SOURCES Executor.cpp
+    MODULES Rendering ImageDecode
+    ASSETS shader_files container.jpg awesomeface.png
 )
-add_executable(camera ${CAMERA_SOURCE})
-
-target_link_libraries(camera glfw3 GL X11 pthread dl lib_glad)

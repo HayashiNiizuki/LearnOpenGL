@@ -1,8 +1,8 @@
-set(
-    SHADERS_SOURCE 
-    Hello_Shader.cpp
-    Shader.cpp
+learn_add_lesson(shaders
+    TITLE "Shaders"
+    WIDTH 800
+    HEIGHT 800
+    SOURCES Executor.cpp
+    MODULES Rendering
+    ASSETS shader_files
 )
-add_executable(shaders ${SHADERS_SOURCE})
-
-target_link_libraries(shaders glfw3 GL X11 pthread dl lib_glad)

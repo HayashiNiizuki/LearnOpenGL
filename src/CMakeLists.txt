@@ -1,0 +1,4 @@
+add_subdirectory(C1_Getting_Started)
+add_subdirectory(C2_Lighting)
+add_subdirectory(C3_Model_Loading)
+add_subdirectory(C4_Advanced_OpenGL)

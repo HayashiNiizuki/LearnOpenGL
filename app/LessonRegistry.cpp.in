@@ -1,0 +1,13 @@
+#include "LessonRegistry.h"
+
+@lesson_declarations@
+namespace learn {
+
+const std::vector<Lesson>& lessonCatalog() {
+  static const std::vector<Lesson> catalog{
+@lesson_entries@
+  };
+  return catalog;
+}
+
+}  // namespace learn

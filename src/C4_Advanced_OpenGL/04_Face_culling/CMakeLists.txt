@@ -1,27 +1,9 @@
-project(advanced_opengl)
-
-find_package(assimp REQUIRED)
-
-set(SOURCE
-    main.cpp
-    Mesh.cpp
-    Model.cpp
-    Shader.cpp
-    Camera.cpp
+learn_add_lesson(face_culling
+    TITLE "Face culling"
+    WIDTH 1600
+    HEIGHT 900
+    STENCIL_BITS 8
+    SOURCES Executor.cpp
+    MODULES Rendering ImGui
+    ASSETS shaders resources/NotoSansSC-Medium.otf resources/container2.png resources/container2_specular.png resources/blending_transparent_window.png
 )
-
-add_executable(face_culling ${SOURCE})
-
-add_custom_command(TARGET face_culling POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/shaders
-    $<TARGET_FILE_DIR:face_culling>/shaders
-)
-
-add_custom_command(TARGET face_culling POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/resources
-    $<TARGET_FILE_DIR:face_culling>/resources
-)
-
-target_link_libraries(face_culling PRIVATE imgui glfw3 GL X11 pthread dl lib_glad assimp::assimp)

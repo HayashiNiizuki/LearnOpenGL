@@ -22,14 +22,19 @@ uniform Material material;
 void main() {
   vec3 ambientSum = material.ambient * lightColor;
 
-  float diffuseS = max(dot(normalize(FragNormal), normalize(lightPos - FragPos)), 0.0);
+  vec3 normal = normalize(FragNormal);
+  vec3 lightDir = normalize(lightPos - FragPos);
+  vec3 viewDir = normalize(viewPos - FragPos);
+  float diffuseS = max(dot(normal, lightDir), 0.0);
   vec3 diffuseSum = diffuseS * lightColor * material.diffuse;
 
-  // Blinn-Phong 
-  float specS = pow(dot(normalize(viewPos - FragPos), normalize(normalize(lightPos - FragPos) + normalize(viewPos - FragPos))), material.shininess);
-  // Phong
-  // vec3 reflectDir = reflect(-normalize(lightPos - FragPos), FragNormal);
-  // float specS = pow(max(dot(reflectDir, normalize(viewPos - FragPos)), 0.0), material.shininess);
+  // Blinn-Phong
+  float specS = 0.0;
+  vec3 halfSum = lightDir + viewDir;
+  if (diffuseS > 0.0 && dot(halfSum, halfSum) > 0.0) {
+    vec3 halfwayDir = normalize(halfSum);
+    specS = pow(max(dot(normal, halfwayDir), 0.0), material.shininess);
+  }
   vec3 specSum = specS * lightColor * material.specular;
 
   vec3 result = (ambientSum + diffuseSum + specSum) * objColor;

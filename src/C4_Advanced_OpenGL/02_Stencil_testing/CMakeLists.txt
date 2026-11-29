@@ -1,27 +1,9 @@
-project(advanced_opengl)
-
-find_package(assimp REQUIRED)
-
-set(SOURCE
-    main.cpp
-    Mesh.cpp
-    Model.cpp
-    Shader.cpp
-    Camera.cpp
+learn_add_lesson(stencil_testing
+    TITLE "Stencil testing"
+    WIDTH 1600
+    HEIGHT 900
+    STENCIL_BITS 8
+    SOURCES Executor.cpp
+    MODULES Rendering ImGui
+    ASSETS shaders resources/NotoSansSC-Medium.otf resources/container2.png resources/container2_specular.png
 )
-
-add_executable(stencil_testing ${SOURCE})
-
-add_custom_command(TARGET stencil_testing POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/shaders
-    $<TARGET_FILE_DIR:stencil_testing>/shaders
-)
-
-add_custom_command(TARGET stencil_testing POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/resources
-    $<TARGET_FILE_DIR:stencil_testing>/resources
-)
-
-target_link_libraries(stencil_testing PRIVATE imgui glfw3 GL X11 pthread dl lib_glad assimp::assimp)

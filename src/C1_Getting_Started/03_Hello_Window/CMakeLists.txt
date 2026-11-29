@@ -1,5 +1,6 @@
-
-set(HELLO_WINDOW_SOURCE Hello_Window.cpp)
-add_executable(window ${HELLO_WINDOW_SOURCE})
-
-target_link_libraries(window glfw3 GL X11 pthread dl lib_glad)
+learn_add_lesson(window
+    TITLE "Hello Window"
+    WIDTH 800
+    HEIGHT 600
+    SOURCES Executor.cpp
+)

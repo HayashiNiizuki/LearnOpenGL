@@ -1,21 +1,8 @@
-set(MATERIALS_SOURCE
-    Shader.cpp
-    main.cpp
-    Camera.cpp
+learn_add_lesson(materials
+    TITLE "Materials"
+    WIDTH 1366
+    HEIGHT 768
+    SOURCES Executor.cpp
+    MODULES Rendering
+    ASSETS cube_shader lighting_shader
 )
-
-add_executable(materials ${MATERIALS_SOURCE})
-
-add_custom_command(TARGET materials POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/cube_shader
-    $<TARGET_FILE_DIR:materials>/cube_shader
-)
-
-add_custom_command(TARGET materials POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/lighting_shader
-    $<TARGET_FILE_DIR:materials>/lighting_shader
-)
-
-target_link_libraries(materials glfw3 GL X11 pthread dl lib_glad)

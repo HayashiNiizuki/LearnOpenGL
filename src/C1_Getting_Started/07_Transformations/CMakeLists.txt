@@ -1,10 +1,8 @@
-set(
-    TRANSFORMATIONS_SOURCE 
-    Transformations.cpp  
-    Shader.cpp  
-    preprocessor.h
-    stb_image.h
+learn_add_lesson(transformations
+    TITLE "Transformations"
+    WIDTH 800
+    HEIGHT 800
+    SOURCES Executor.cpp
+    MODULES Rendering ImageDecode
+    ASSETS shader_files container.jpg awesomeface.png
 )
-add_executable(transformations ${TRANSFORMATIONS_SOURCE})
-
-target_link_libraries(transformations glfw3 GL X11 pthread dl lib_glad)

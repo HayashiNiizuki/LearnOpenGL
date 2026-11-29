@@ -1,25 +1,8 @@
-project(advanced_opengl)
-
-find_package(assimp REQUIRED)
-
-set(SOURCE
-    main.cpp
-    Shader.cpp
-    Camera.cpp
+learn_add_lesson(framebuffer
+    TITLE "Framebuffer"
+    WIDTH 1400
+    HEIGHT 1400
+    SOURCES Executor.cpp
+    MODULES Rendering
+    ASSETS shaders resources
 )
-
-add_executable(framebuffer ${SOURCE})
-
-add_custom_command(TARGET framebuffer POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/shaders
-    $<TARGET_FILE_DIR:framebuffer>/shaders
-)
-
-add_custom_command(TARGET framebuffer POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/resources
-    $<TARGET_FILE_DIR:framebuffer>/resources
-)
-
-target_link_libraries(framebuffer PRIVATE imgui glfw3 GL X11 pthread dl lib_glad assimp::assimp)
